@@ -5,7 +5,7 @@ export const brand = {
   email: "hello@musesocial.ca",
   phonePlaceholder: "(416) 000-0000",
   instagram: "https://instagram.com/musesocial",
-  tiktok: "https://tiktok.com/@musesocial",
+  tiktok: "https://www.tiktok.com/@muse.social",
   analyticsIdEnv: "NEXT_PUBLIC_GA_MEASUREMENT_ID",
 };
 
