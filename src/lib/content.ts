@@ -3,9 +3,12 @@ export const brand = {
   tagline: "Every moment deserves the spotlight.",
   location: "Toronto, Ontario",
   email: "hello@musesocial.ca",
-  phonePlaceholder: "(416) 000-0000",
+  phone: "(416) 000-0000",
+  phoneNote: "Phone number placeholder — update when ready.",
   instagram: "https://instagram.com/musesocial",
   tiktok: "https://www.tiktok.com/@muse.social",
+  serviceArea:
+    "Greater Toronto Area and surrounding regions. Travel fees may apply outside central Toronto.",
   analyticsIdEnv: "NEXT_PUBLIC_GA_MEASUREMENT_ID",
 };
 
@@ -14,52 +17,101 @@ export const packages = [
     id: "essential",
     name: "The Essential",
     eyebrow: "Foundation",
-    summary: "A refined interactive photo booth experience for intimate celebrations.",
+    priceCents: 44900,
+    includedHours: 2,
+    summary:
+      "A refined interactive mirror photo booth experience for intimate celebrations.",
     details: [
-      "Interactive mirror photo booth",
-      "Standard photo templates",
-      "Instant digital sharing",
-      "Rental duration options available",
+      "2-hour mirror photo booth rental",
+      "Interactive touchscreen experience",
+      "Digital photo sharing",
+      "Personalized photo template",
+      "Basic setup",
     ],
-    addOnsHint: "Add-ons and pricing confirmed after availability review.",
   },
   {
     id: "signature",
     name: "The Signature",
     eyebrow: "Most requested",
+    priceCents: 59900,
+    includedHours: 3,
     summary:
-      "A personalized experience with custom templates and elevated keepsakes.",
+      "A personalized experience with prints, styling accents, and an attendant.",
     details: [
-      "Custom photo templates",
-      "Personalized welcome screens",
-      "Enhanced digital sharing",
-      "Optional printed keepsakes",
+      "3-hour rental",
+      "Everything in Essential",
+      "Instant photo prints",
+      "Red carpet and velvet ropes",
+      "Personalized welcome screen",
+      "Attendant",
     ],
-    addOnsHint: "Package inclusions and pricing tailored to your event.",
   },
   {
     id: "premiere",
     name: "The Premiere",
     eyebrow: "Flagship",
+    priceCents: 79900,
+    includedHours: 4,
     summary:
-      "A premium event installation with upgraded styling and full customization.",
+      "A premium event installation with elevated styling and keepsake moments.",
     details: [
-      "Premium styling installation",
-      "Full custom branding",
-      "Upgraded lighting & presentation",
-      "Extended experience features",
+      "4-hour rental",
+      "Everything in Signature",
+      "Premium backdrop styling",
+      "Personalized photo guestbook",
+      "Additional decorative touches",
+      "Premium keepsake experience",
     ],
-    addOnsHint: "Quote provided once your date and venue are confirmed.",
   },
 ] as const;
 
 export const addOns = [
-  { id: "prints", label: "Printed photo keepsakes" },
-  { id: "attendant", label: "On-site attendant" },
-  { id: "backdrop", label: "Custom backdrop styling" },
-  { id: "props", label: "Curated prop collection" },
-  { id: "branding", label: "Custom event branding" },
-  { id: "extended", label: "Extended rental hours" },
+  {
+    id: "guestbook",
+    label: "Personalized photo guestbook",
+    description:
+      "Guests add printed photos and handwritten messages to a keepsake book.",
+    priceCents: 10000,
+    priceLabel: "$100",
+    availableFor: ["essential", "signature", "premiere"] as const,
+    includedIn: ["premiere"] as const,
+  },
+  {
+    id: "redcarpet",
+    label: "Red carpet and velvet ropes",
+    description: "Chrome stanchions, velvet rope, and red carpet presentation.",
+    priceCents: 10000,
+    priceLabel: "$100",
+    availableFor: ["essential", "signature", "premiere"] as const,
+    includedIn: ["signature", "premiere"] as const,
+  },
+  {
+    id: "backdrop",
+    label: "Premium backdrop",
+    description: "Elevated backdrop styling for a polished photo moment.",
+    priceCents: 12500,
+    priceLabel: "$125",
+    availableFor: ["essential", "signature", "premiere"] as const,
+    includedIn: ["premiere"] as const,
+  },
+  {
+    id: "decor",
+    label: "Additional decor styling",
+    description: "Decorative accents tailored to your celebration.",
+    priceCents: 7500,
+    priceLabel: "From $75",
+    availableFor: ["essential", "signature", "premiere"] as const,
+    includedIn: ["premiere"] as const,
+  },
+  {
+    id: "custom_template",
+    label: "Custom photo template",
+    description: "Extra custom design work for templates and branding.",
+    priceCents: 4000,
+    priceLabel: "$40",
+    availableFor: ["essential", "signature", "premiere"] as const,
+    includedIn: [] as const,
+  },
 ] as const;
 
 export const eventTypes = [
@@ -75,10 +127,44 @@ export const eventTypes = [
 ] as const;
 
 export const durations = [
-  { id: "2h", label: "2 hours" },
-  { id: "3h", label: "3 hours" },
-  { id: "4h", label: "4 hours" },
-  { id: "5h", label: "5+ hours" },
+  { id: "2h", label: "2 hours", hours: 2 },
+  { id: "3h", label: "3 hours", hours: 3 },
+  { id: "4h", label: "4 hours", hours: 4 },
+  { id: "5h", label: "5 hours", hours: 5 },
+] as const;
+
+export const stylingFeatures = [
+  {
+    title: "Red carpet installations",
+    description: "A polished arrival moment that frames the booth as the spotlight.",
+    image: "/images/mirror-redcarpet.jpg",
+  },
+  {
+    title: "Velvet ropes & chrome stanchions",
+    description: "VIP cues that guide the flow and elevate the presentation.",
+    image: "/images/mirror-velvet-rope.jpg",
+  },
+  {
+    title: "Premium backdrops",
+    description: "Styled backgrounds that photograph beautifully all night.",
+    image: "/images/sequin-friends.jpg",
+  },
+  {
+    title: "Personalized photo guestbook",
+    description:
+      "Guests print their photos, write a message, and leave a keepsake you can revisit forever.",
+    image: "/images/guestbook-station.jpg",
+  },
+  {
+    title: "Custom photo templates",
+    description: "Event names, monograms, and branding designed for your celebration.",
+    image: "/images/mirror-couple.jpg",
+  },
+  {
+    title: "Instant photo prints",
+    description: "Take-home prints guests can share, gift, or place in the guestbook.",
+    image: "/images/sweet16-mirror.jpg",
+  },
 ] as const;
 
 export const occasions = [
@@ -157,109 +243,151 @@ export const experienceImages = [
   },
 ] as const;
 
+export const galleryCategories = [
+  "All",
+  "Mirror Photo Booth",
+  "Weddings",
+  "Birthdays & Celebrations",
+  "Event Styling",
+  "Guestbooks & Keepsakes",
+] as const;
+
 export const galleryItems = [
   {
     src: "/images/wedding-gold-mirror.jpg",
     alt: "Luxury wedding mirror photo booth with floral installation",
     category: "Weddings",
-    label: "Event photography",
+    label: "Sample / conceptual imagery",
   },
   {
     src: "/images/sweet16-mirror.jpg",
     alt: "Sweet 16 mirror booth with custom welcome graphic and lighting",
-    category: "Celebrations",
-    label: "Event photography",
+    category: "Birthdays & Celebrations",
+    label: "Sample / conceptual imagery",
   },
   {
     src: "/images/outdoor-mirror-night.jpg",
     alt: "Nighttime outdoor mirror booth with custom branded welcome screen",
-    category: "Celebrations",
-    label: "Event photography",
+    category: "Birthdays & Celebrations",
+    label: "Sample / conceptual imagery",
   },
   {
     src: "/images/mirror-velvet-rope.jpg",
     alt: "Couple approaching a mirror photo booth behind a velvet rope",
-    category: "Photo Booth Experiences",
-    label: "Event photography",
+    category: "Event Styling",
+    label: "Sample / conceptual imagery",
   },
   {
     src: "/images/guestbook-station.jpg",
     alt: "Guestbook and photobooth station with printed photo strips",
-    category: "Photo Booth Experiences",
-    label: "Event photography",
+    category: "Guestbooks & Keepsakes",
+    label: "Sample / conceptual imagery",
   },
   {
     src: "/images/mirror-redcarpet.jpg",
     alt: "VIP red carpet mirror booth installation",
-    category: "Photo Booth Experiences",
-    label: "Demo imagery",
+    category: "Event Styling",
+    label: "Supplier demonstration",
   },
   {
     src: "/images/mirror-couple.jpg",
     alt: "Couple photo customization on mirror booth",
-    category: "Weddings",
-    label: "Demo imagery",
+    category: "Mirror Photo Booth",
+    label: "Supplier demonstration",
   },
   {
     src: "/images/sequin-friends.jpg",
     alt: "Celebration guests with sequin backdrop",
-    category: "Celebrations",
-    label: "Demo imagery",
+    category: "Event Styling",
+    label: "Supplier demonstration",
   },
   {
     src: "/images/mirror-hedge.jpg",
     alt: "Mirror booth at an upscale outdoor-styled event",
-    category: "Photo Booth Experiences",
-    label: "Demo imagery",
+    category: "Mirror Photo Booth",
+    label: "Supplier demonstration",
   },
   {
     src: "/images/mirror-props.jpg",
     alt: "Interactive digital sticker experience",
-    category: "Corporate",
-    label: "Demo imagery",
+    category: "Mirror Photo Booth",
+    label: "Supplier demonstration",
   },
 ] as const;
 
 export const faqs = [
   {
     q: "How does the mirror photo booth work?",
-    a: "Guests step up to a full-length interactive mirror with LED lighting. They capture photos or videos, customize with digital overlays, and share instantly — all from a touchscreen experience designed for celebrations.",
+    a: "Guests step up to a full-length interactive mirror with LED lighting. They capture photos or videos, customize with digital overlays, and share instantly from a touchscreen experience designed for celebrations.",
   },
   {
     q: "What events do you service?",
-    a: "We create experiences for weddings, birthdays, engagements, baby showers, corporate events, graduations, private parties, and brand activations across the Greater Toronto Area.",
+    a: "Weddings, birthdays, engagements, baby showers, corporate events, graduations, private parties, and brand activations across the Greater Toronto Area.",
   },
   {
-    q: "How long can I rent the booth?",
-    a: "Rental duration is flexible based on your celebration. Select your preferred window when booking and we’ll confirm availability and the right package for your timeline.",
+    q: "What do the package prices include?",
+    a: "Listed prices are preliminary CAD launch prices before HST. Each package includes a set rental duration and the features shown. Final inclusions and availability are confirmed after we review your enquiry.",
+  },
+  {
+    q: "Can I add a guestbook or styling?",
+    a: "Yes. Personalized photo guestbooks, red carpet setups, premium backdrops, decor styling, and custom templates can be added during booking when available for your package.",
   },
   {
     q: "Do you provide an attendant?",
-    a: "An on-site attendant can be included as an add-on to keep the experience flowing smoothly so your guests stay in the spotlight.",
-  },
-  {
-    q: "Can the photo templates be customized?",
-    a: "Yes. We customize templates, welcome screens, and branding to match your event name, aesthetic, and keepsake style.",
+    a: "An attendant is included with The Signature and The Premiere. For The Essential, attendant coverage can be discussed when we prepare your quote.",
   },
   {
     q: "Do guests receive digital photos?",
-    a: "Yes. Guests can receive digital copies instantly for sharing — perfect for Instagram and TikTok moments.",
+    a: "Yes. Guests can receive digital copies instantly for sharing — perfect for Instagram and TikTok.",
   },
   {
     q: "Are printed photos available?",
-    a: "Printed keepsakes are available as an optional add-on. Share your vision and we’ll recommend the right print setup for your event.",
+    a: "Instant prints are included with The Signature and The Premiere, and can be arranged for other packages where available.",
   },
   {
     q: "How far do you travel?",
-    a: "We are based in Toronto, Ontario and travel throughout the GTA and surrounding regions. Share your venue details when you enquire and we’ll confirm travel for your date.",
+    a: "We are based in Toronto and travel throughout the GTA and surrounding regions. Share your venue details when you enquire and we will confirm travel and any applicable fees.",
   },
   {
-    q: "How do I reserve my date?",
-    a: "Submit a booking enquiry with your preferred package and date. We’ll verify availability, send a quote, and collect a deposit once your experience is approved — bookings are never auto-confirmed.",
+    q: "How do deposits and confirmation work?",
+    a: "Submitting the form creates an enquiry only. Once we verify availability, we send a quote. A deposit is requested after approval — bookings are never auto-confirmed.",
+  },
+  {
+    q: "What is your cancellation policy?",
+    a: "Deposit and cancellation terms are confirmed in your quote and service agreement. As a launch baseline: deposits are required to reserve an approved date; rescheduling is subject to availability; cancellation terms are provided in writing before payment.",
   },
 ] as const;
 
+export const policies = {
+  rentalTerms: [
+    "Packages and add-ons shown online are preliminary launch offerings in CAD before HST.",
+    "A submitted enquiry is not a confirmed reservation.",
+    "Final inclusions, timing, power access, venue rules, and staffing are confirmed in writing.",
+    "Client is responsible for providing suitable indoor/outdoor placement, power access, and venue approvals.",
+  ],
+  deposit: [
+    "After availability is verified and a quote is approved, a deposit is required to reserve the date.",
+    "Remaining balance timing is confirmed in your quote.",
+    "Deposit payment links are issued only after owner approval.",
+  ],
+  cancellation: [
+    "Rescheduling is subject to availability and must be requested in writing.",
+    "Cancellation and refund terms are provided with your quote before any deposit is collected.",
+    "Date holds are not guaranteed until the approved deposit is received.",
+  ],
+  delivery: [
+    "Delivery, setup, and teardown time are planned around your event schedule.",
+    "Setup requirements (space, flooring, power, weather contingency) are reviewed before confirmation.",
+    "Outdoor setups may require weather considerations and venue permissions.",
+  ],
+  travel: [
+    brand.serviceArea,
+    "Travel fees, if applicable, are quoted before confirmation.",
+  ],
+};
+
 export type PackageId = (typeof packages)[number]["id"];
+export type AddOnId = (typeof addOns)[number]["id"];
 export type BookingStatus =
   | "pending"
   | "quoted"

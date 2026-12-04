@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { addOns, durations, packages } from "@/lib/content";
+import { formatCadFromCents } from "@/lib/pricing";
 
 function labelAddOns(value: string[] | string): string {
   const ids = Array.isArray(value)
@@ -40,6 +41,8 @@ type Booking = {
   deposit_amount_cents: number | null;
   deposit_status: string;
   admin_notes: string;
+  estimated_total_cents: number | null;
+  notify_emailed?: boolean;
 };
 
 type Blocked = { id: string; blocked_date: string; reason: string };
@@ -289,6 +292,16 @@ export function AdminPanel({ demoAuth }: { demoAuth: boolean }) {
                 </p>
                 <p>Duration: {labelDuration(selected.duration)}</p>
                 <p>Add-ons: {labelAddOns(selected.add_ons)}</p>
+                <p>
+                  Customer estimate:{" "}
+                  {selected.estimated_total_cents != null
+                    ? `${formatCadFromCents(selected.estimated_total_cents)} before HST`
+                    : "—"}
+                </p>
+                <p>
+                  Email notify:{" "}
+                  {selected.notify_emailed ? "Sent" : "Saved in admin only"}
+                </p>
                 {selected.notes ? <p>Notes: {selected.notes}</p> : null}
               </div>
 

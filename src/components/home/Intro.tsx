@@ -1,11 +1,11 @@
 import { Reveal } from "@/components/Reveal";
 
 const points = [
-  "Interactive touchscreen experiences",
-  "Personalized photo templates",
-  "Instant digital sharing",
-  "Optional printed keepsakes",
-  "Custom event branding",
+  "Interactive mirror experiences",
+  "Event styling & red carpet setups",
+  "Personalized photo guestbooks",
+  "Instant prints & digital sharing",
+  "Custom templates & branding",
 ];
 
 export function Intro() {

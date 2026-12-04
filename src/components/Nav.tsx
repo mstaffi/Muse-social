@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/#experience", label: "Experience" },
   { href: "/#packages", label: "Packages" },
+  { href: "/#styling", label: "Styling" },
   { href: "/#gallery", label: "Gallery" },
   { href: "/#faq", label: "FAQ" },
 ];

@@ -26,6 +26,7 @@ export function Footer() {
           >
             {brand.email}
           </a>
+          <p className="mt-2 text-sm text-[var(--muted)]">{brand.phone}</p>
         </div>
 
         <div>
@@ -34,8 +35,9 @@ export function Footer() {
           </p>
           <div className="flex flex-col gap-3 text-sm text-[var(--pearl)]">
             <a href="/#packages">Packages</a>
-            <a href="/#occasions">Occasions</a>
+            <a href="/#styling">Styling & keepsakes</a>
             <a href="/#gallery">Gallery</a>
+            <a href="/#details">Details</a>
             <a href="/#faq">FAQ</a>
             <Link href="/booking">Book your experience</Link>
           </div>

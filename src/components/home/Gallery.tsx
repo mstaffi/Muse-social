@@ -3,18 +3,11 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/Reveal";
-import { galleryItems } from "@/lib/content";
-
-const categories = [
-  "All",
-  "Weddings",
-  "Celebrations",
-  "Corporate",
-  "Photo Booth Experiences",
-] as const;
+import { galleryCategories, galleryItems } from "@/lib/content";
 
 export function Gallery() {
-  const [active, setActive] = useState<(typeof categories)[number]>("All");
+  const [active, setActive] =
+    useState<(typeof galleryCategories)[number]>("All");
   const items = useMemo(
     () =>
       active === "All"
@@ -34,13 +27,14 @@ export function Gallery() {
             Moments in the mirror.
           </h2>
           <p className="mt-4 max-w-2xl text-sm text-[var(--muted)]">
-            Event photography from mirror experiences, plus labelled
-            demonstration imagery of the interactive booth.
+            Images are labelled as supplier demonstrations, sample setups, or
+            conceptual imagery. They are not presented as completed MUSE SOCIAL
+            client events.
           </p>
         </Reveal>
 
         <div className="mt-8 flex gap-2 overflow-x-auto pb-2">
-          {categories.map((category) => (
+          {galleryCategories.map((category) => (
             <button
               key={category}
               type="button"
@@ -58,7 +52,11 @@ export function Gallery() {
 
         <div className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
           {items.map((item, i) => (
-            <Reveal key={`${item.src}-${item.category}`} delay={i * 60} className="mb-5 break-inside-avoid">
+            <Reveal
+              key={`${item.src}-${item.category}`}
+              delay={i * 60}
+              className="mb-5 break-inside-avoid"
+            >
               <figure className="group relative overflow-hidden rounded-[1.35rem]">
                 <div className="relative aspect-[4/5]">
                   <Image

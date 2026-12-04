@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
-  addOns,
   durations,
   eventTypes,
   packages,
   type PackageId,
 } from "@/lib/content";
+import {
+  availableAddOnsFor,
+  calculateEstimate,
+  formatCadFromCents,
+  packageById,
+} from "@/lib/pricing";
 
 function scrollBookingTop() {
   if (typeof window === "undefined") return;
@@ -32,10 +37,13 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
   const [step, setStep] = useState<Step>(1);
   const [packageId, setPackageId] = useState<PackageId>(starting);
   const [eventDate, setEventDate] = useState("");
-  const [eventType, setEventType] = useState<(typeof eventTypes)[number]>("Wedding");
+  const [eventType, setEventType] =
+    useState<(typeof eventTypes)[number]>("Wedding");
   const [venue, setVenue] = useState("");
   const [location, setLocation] = useState("");
-  const [duration, setDuration] = useState<(typeof durations)[number]["id"]>("3h");
+  const [duration, setDuration] = useState(
+    `${packageById(starting).includedHours}h`,
+  );
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
@@ -43,16 +51,42 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState<{ id: string; message: string } | null>(null);
+  const [done, setDone] = useState<{ id: string; message: string } | null>(
+    null,
+  );
 
-  const selectedPackage = useMemo(
-    () => packages.find((p) => p.id === packageId)!,
+  const selectedPackage = useMemo(() => packageById(packageId), [packageId]);
+  const visibleAddOns = useMemo(
+    () => availableAddOnsFor(packageId),
     [packageId],
+  );
+  const estimate = useMemo(
+    () =>
+      calculateEstimate({
+        packageId,
+        durationId: duration,
+        addOnIds: selectedAddOns,
+      }),
+    [packageId, duration, selectedAddOns],
   );
 
   useEffect(() => {
     scrollBookingTop();
   }, [step, done]);
+
+  useEffect(() => {
+    const pkg = packageById(packageId);
+    setDuration(`${pkg.includedHours}h`);
+    setSelectedAddOns((prev) =>
+      prev.filter((id) =>
+        availableAddOnsFor(packageId).some((item) => item.id === id),
+      ),
+    );
+  }, [packageId]);
+
+  function selectPackage(id: PackageId) {
+    setPackageId(id);
+  }
 
   function toggleAddOn(id: string) {
     setSelectedAddOns((prev) =>
@@ -65,11 +99,13 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
     if (current === 2) {
       if (!eventDate) return "Select an event date";
       if (!venue.trim()) return "Enter the venue";
-      if (!location.trim()) return "Enter the location";
+      if (!location.trim()) return "Enter the event address / location";
+      if (!duration) return "Select a rental duration";
     }
     if (current === 4) {
       if (guestName.trim().length < 2) return "Enter your name";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) return "Enter a valid email";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail))
+        return "Enter a valid email";
       if (guestPhone.trim().length < 7) return "Enter a phone number";
     }
     return null;
@@ -115,6 +151,7 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
           guestEmail,
           guestPhone,
           notes,
+          estimatedTotalCents: estimate.totalCents,
         }),
       });
       const data = (await res.json()) as {
@@ -150,11 +187,13 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
         </h1>
         <p className="mt-5 text-[var(--muted)]">{done.message}</p>
         {done.id ? (
-          <p className="mt-4 text-xs text-[var(--silver)]">Reference: {done.id}</p>
+          <p className="mt-4 text-xs text-[var(--silver)]">
+            Reference: {done.id}
+          </p>
         ) : null}
         <p className="mt-6 text-sm text-[var(--muted)]">
           No booking is confirmed until availability is verified and a deposit is
-          arranged.
+          arranged after approval.
         </p>
         <Link href="/" className="btn-primary mt-8 inline-flex">
           Back to home
@@ -173,8 +212,8 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
           Reserve your spotlight
         </h1>
         <p className="mt-4 max-w-2xl text-[var(--muted)]">
-          Submit an enquiry — we’ll verify availability, send a quote, and collect a
-          deposit only after approval.
+          Choose a package, customize add-ons, and submit an enquiry. We verify
+          availability before confirming and before any deposit.
         </p>
       </div>
 
@@ -202,20 +241,30 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
               <button
                 key={pkg.id}
                 type="button"
-                onClick={() => setPackageId(pkg.id)}
+                onClick={() => selectPackage(pkg.id)}
                 className={`rounded-2xl border p-5 text-left transition ${
                   packageId === pkg.id
                     ? "border-[var(--pearl)] bg-[rgba(245,243,242,0.06)]"
                     : "border-[var(--line)] hover:border-[var(--silver)]"
                 }`}
               >
-                <p className="text-[0.65rem] uppercase tracking-[0.16em] text-[var(--blush)]">
-                  {pkg.eyebrow}
-                </p>
-                <p className="font-display mt-2 text-2xl text-[var(--pearl)]">
-                  {pkg.name}
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[0.65rem] uppercase tracking-[0.16em] text-[var(--blush)]">
+                      {pkg.eyebrow}
+                    </p>
+                    <p className="font-display mt-2 text-2xl text-[var(--pearl)]">
+                      {pkg.name}
+                    </p>
+                  </div>
+                  <p className="font-display text-xl text-chrome">
+                    {formatCadFromCents(pkg.priceCents)}
+                  </p>
+                </div>
                 <p className="mt-2 text-sm text-[var(--muted)]">{pkg.summary}</p>
+                <p className="mt-3 text-xs uppercase tracking-[0.12em] text-[var(--silver)]">
+                  {pkg.includedHours} hours included · before HST
+                </p>
               </button>
             ))}
           </div>
@@ -268,12 +317,12 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
             </div>
             <div>
               <label className="label-quiet" htmlFor="location">
-                Location
+                Event address / location
               </label>
               <input
                 id="location"
                 className="input-field"
-                placeholder="City / neighbourhood"
+                placeholder="Full address or city + venue area"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
               />
@@ -283,48 +332,78 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
                 Rental duration
               </label>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {durations.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setDuration(item.id)}
-                    className={`rounded-xl border px-3 py-3 text-sm ${
-                      duration === item.id
-                        ? "border-[var(--pearl)] text-[var(--pearl)]"
-                        : "border-[var(--line)] text-[var(--muted)]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
+                {durations.map((item) => {
+                  const extra = Math.max(
+                    0,
+                    item.hours - selectedPackage.includedHours,
+                  );
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setDuration(item.id)}
+                      className={`rounded-xl border px-3 py-3 text-left text-sm ${
+                        duration === item.id
+                          ? "border-[var(--pearl)] text-[var(--pearl)]"
+                          : "border-[var(--line)] text-[var(--muted)]"
+                      }`}
+                    >
+                      <span className="block">{item.label}</span>
+                      <span className="mt-1 block text-[0.65rem] uppercase tracking-[0.12em]">
+                        {extra > 0
+                          ? `+${formatCadFromCents(extra * 12500)}`
+                          : "Included base"}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
+              <p className="mt-3 text-xs text-[var(--muted)]">
+                Extra hours beyond your package are $125/hour (preliminary).
+              </p>
             </div>
           </div>
         ) : null}
 
         {step === 3 ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {addOns.map((item) => {
-              const active = selectedAddOns.includes(item.id);
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => toggleAddOn(item.id)}
-                  className={`rounded-2xl border px-4 py-4 text-left text-sm ${
-                    active
-                      ? "border-[var(--pearl)] text-[var(--pearl)]"
-                      : "border-[var(--line)] text-[var(--muted)]"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <p className="sm:col-span-2 text-xs text-[var(--muted)]">
-              Add-ons are requests only. Availability and pricing are confirmed in
-              your quote.
-            </p>
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {visibleAddOns.map((item) => {
+                const active = selectedAddOns.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => toggleAddOn(item.id)}
+                    className={`rounded-2xl border px-4 py-4 text-left ${
+                      active
+                        ? "border-[var(--pearl)] text-[var(--pearl)]"
+                        : "border-[var(--line)] text-[var(--muted)]"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="text-sm font-medium text-[var(--pearl)]">
+                        {item.label}
+                      </span>
+                      <span className="text-sm text-[var(--silver)]">
+                        {item.priceLabel}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+                      {item.description}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+            {visibleAddOns.length === 0 ? (
+              <p className="text-sm text-[var(--muted)]">
+                Your selected package already includes the core styling and
+                keepsake upgrades. You can still extend hours on the previous
+                step.
+              </p>
+            ) : null}
+            <EstimateCard estimate={estimate} packageName={selectedPackage.name} />
           </div>
         ) : null}
 
@@ -386,7 +465,7 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
             <Row label="Date" value={eventDate || "—"} />
             <Row label="Event" value={eventType} />
             <Row label="Venue" value={venue || "—"} />
-            <Row label="Location" value={location || "—"} />
+            <Row label="Address" value={location || "—"} />
             <Row
               label="Duration"
               value={durations.find((d) => d.id === duration)?.label || duration}
@@ -394,19 +473,32 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
             <Row
               label="Add-ons"
               value={
-                selectedAddOns.length
-                  ? selectedAddOns
-                      .map((id) => addOns.find((a) => a.id === id)?.label || id)
+                estimate.selectedAddOns.length
+                  ? estimate.selectedAddOns
+                      .map((item) => `${item.label} (${item.priceLabel})`)
                       .join(", ")
                   : "None selected"
               }
             />
-            <Row label="Contact" value={`${guestName} · ${guestEmail} · ${guestPhone}`} />
+            <Row
+              label="Estimate"
+              value={`${formatCadFromCents(estimate.totalCents)} CAD before HST`}
+            />
+            <Row
+              label="Contact"
+              value={`${guestName} · ${guestEmail} · ${guestPhone}`}
+            />
             {notes ? <Row label="Notes" value={notes} /> : null}
             <p className="rounded-xl border border-[var(--line)] bg-[rgba(233,216,218,0.06)] px-4 py-3 text-[var(--muted)]">
-              Submitting creates an enquiry only. MUSE SOCIAL will verify
-              availability before confirming and before any deposit payment.
+              {estimate.note} Submitting creates an enquiry only — not a confirmed
+              reservation.
             </p>
+          </div>
+        ) : null}
+
+        {step !== 3 && step !== 5 ? (
+          <div className="mt-6">
+            <EstimateCard estimate={estimate} packageName={selectedPackage.name} />
           </div>
         ) : null}
 
@@ -441,6 +533,35 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function EstimateCard({
+  estimate,
+  packageName,
+}: {
+  estimate: ReturnType<typeof calculateEstimate>;
+  packageName: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-[var(--line)] bg-[rgba(34,34,38,0.45)] p-4 text-sm">
+      <p className="text-[0.68rem] uppercase tracking-[0.14em] text-[var(--muted)]">
+        Estimated total
+      </p>
+      <p className="font-display mt-2 text-2xl text-chrome">
+        {formatCadFromCents(estimate.totalCents)}
+      </p>
+      <p className="mt-1 text-xs text-[var(--muted)]">
+        {packageName}
+        {estimate.extraHours
+          ? ` · +${estimate.extraHours} extra hour${estimate.extraHours > 1 ? "s" : ""}`
+          : ""}
+        {estimate.selectedAddOns.length
+          ? ` · ${estimate.selectedAddOns.length} add-on${estimate.selectedAddOns.length > 1 ? "s" : ""}`
+          : ""}
+        {" · before HST"}
+      </p>
     </div>
   );
 }

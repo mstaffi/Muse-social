@@ -12,7 +12,7 @@ export async function GET() {
     `select id, created_at, updated_at, status, package_id, event_date::text as event_date,
             event_type, venue, location, duration, add_ons, guest_name, guest_email,
             guest_phone, notes, quote_amount_cents, quote_notes, deposit_amount_cents,
-            deposit_status, admin_notes
+            deposit_status, admin_notes, estimated_total_cents, notify_emailed
      from bookings
      order by created_at desc
      limit 200`,
