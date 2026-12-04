@@ -33,7 +33,7 @@ export function Nav() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
         <Link href="/" className="relative block h-12 w-40 md:h-14 md:w-48" aria-label="MUSE SOCIAL home">
           <Image
-            src="/images/logo.jpg"
+            src="/images/logo-mark.png"
             alt="MUSE SOCIAL"
             fill
             priority

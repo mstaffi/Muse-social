@@ -20,11 +20,11 @@ export function Hero() {
         <div className="max-w-3xl animate-fade-rise">
           <div className="relative mb-8 h-24 w-56 md:h-28 md:w-72">
             <Image
-              src="/images/logo.jpg"
+              src="/images/logo-mark.png"
               alt="MUSE SOCIAL"
               fill
               priority
-              className="object-contain object-left mix-blend-screen"
+              className="object-contain object-left"
               sizes="288px"
             />
           </div>

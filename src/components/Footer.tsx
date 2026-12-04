@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <div className="relative mb-5 h-20 w-52">
             <Image
-              src="/images/logo.jpg"
+              src="/images/logo-mark.png"
               alt="MUSE SOCIAL"
               fill
               className="object-contain object-left"

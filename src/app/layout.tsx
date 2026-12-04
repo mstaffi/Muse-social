@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description: brand.tagline,
     locale: "en_CA",
     type: "website",
-    images: [{ url: "/images/logo.jpg" }],
+    images: [{ url: "/images/logo-mark.png" }],
   },
   twitter: {
     card: "summary_large_image",
