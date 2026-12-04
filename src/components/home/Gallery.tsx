@@ -34,8 +34,8 @@ export function Gallery() {
             Moments in the mirror.
           </h2>
           <p className="mt-4 max-w-2xl text-sm text-[var(--muted)]">
-            Photography shown here is demonstration imagery of the interactive
-            mirror experience — not presented as past client events.
+            Event photography from mirror experiences, plus labelled
+            demonstration imagery of the interactive booth.
           </p>
         </Reveal>
 

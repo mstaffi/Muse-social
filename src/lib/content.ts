@@ -87,14 +87,14 @@ export const occasions = [
     title: "Weddings",
     description:
       "Romantic mirror moments and custom templates that celebrate your love story.",
-    image: "/images/mirror-couple.jpg",
+    image: "/images/wedding-gold-mirror.jpg",
   },
   {
     id: "birthdays",
     title: "Birthdays",
     description:
       "High-energy interactive experiences that turn guests into the main event.",
-    image: "/images/sequin-friends.jpg",
+    image: "/images/sweet16-mirror.jpg",
   },
   {
     id: "corporate",
@@ -108,18 +108,43 @@ export const occasions = [
     title: "Engagements",
     description:
       "Intimate, elevated setups that capture the glow of newly promised forever.",
-    image: "/images/mirror-hedge.jpg",
+    image: "/images/mirror-velvet-rope.jpg",
   },
   {
     id: "private",
     title: "Private Celebrations",
     description:
       "From showers to soirées — glamorous installations tailored to your night.",
-    image: "/images/mirror-props.jpg",
+    image: "/images/outdoor-mirror-night.jpg",
   },
 ] as const;
 
 export const experienceImages = [
+  {
+    src: "/images/wedding-gold-mirror.jpg",
+    alt: "Bride and groom with a gold-framed mirror photo booth at a wedding",
+    caption: "Wedding mirror experiences",
+  },
+  {
+    src: "/images/sweet16-mirror.jpg",
+    alt: "Custom Sweet 16 welcome screen on an illuminated mirror photo booth",
+    caption: "Personalized welcome screens",
+  },
+  {
+    src: "/images/mirror-velvet-rope.jpg",
+    alt: "Guests at a mirror photo booth with gold stanchions and velvet rope",
+    caption: "VIP event installations",
+  },
+  {
+    src: "/images/outdoor-mirror-night.jpg",
+    alt: "Outdoor night mirror photo booth with custom cultural event branding",
+    caption: "Custom event branding",
+  },
+  {
+    src: "/images/guestbook-station.jpg",
+    alt: "Photo booth guestbook station with printed strips and guest messages",
+    caption: "Printed keepsakes & guestbooks",
+  },
   {
     src: "/images/mirror-hedge.jpg",
     alt: "Full-length mirror photo booth with LED frame against a hedge wall",
@@ -130,24 +155,39 @@ export const experienceImages = [
     alt: "Guest customizing a photo on the interactive mirror touchscreen",
     caption: "Interactive touchscreen",
   },
-  {
-    src: "/images/mirror-props.jpg",
-    alt: "Digital props and stickers on the mirror photo booth interface",
-    caption: "Digital props & LED lighting",
-  },
-  {
-    src: "/images/sequin-friends.jpg",
-    alt: "Guests posing with props at a sequin backdrop photo booth setup",
-    caption: "Guests in the spotlight",
-  },
-  {
-    src: "/images/mirror-redcarpet.jpg",
-    alt: "Mirror photo booth on a red carpet with chrome stanchions",
-    caption: "Elegant event installations",
-  },
 ] as const;
 
 export const galleryItems = [
+  {
+    src: "/images/wedding-gold-mirror.jpg",
+    alt: "Luxury wedding mirror photo booth with floral installation",
+    category: "Weddings",
+    label: "Event photography",
+  },
+  {
+    src: "/images/sweet16-mirror.jpg",
+    alt: "Sweet 16 mirror booth with custom welcome graphic and lighting",
+    category: "Celebrations",
+    label: "Event photography",
+  },
+  {
+    src: "/images/outdoor-mirror-night.jpg",
+    alt: "Nighttime outdoor mirror booth with custom branded welcome screen",
+    category: "Celebrations",
+    label: "Event photography",
+  },
+  {
+    src: "/images/mirror-velvet-rope.jpg",
+    alt: "Couple approaching a mirror photo booth behind a velvet rope",
+    category: "Photo Booth Experiences",
+    label: "Event photography",
+  },
+  {
+    src: "/images/guestbook-station.jpg",
+    alt: "Guestbook and photobooth station with printed photo strips",
+    category: "Photo Booth Experiences",
+    label: "Event photography",
+  },
   {
     src: "/images/mirror-redcarpet.jpg",
     alt: "VIP red carpet mirror booth installation",
