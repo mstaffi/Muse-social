@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #080808;
+  --charcoal: #222226;
+  --silver: #c8c8cc;
+  --pearl: #f5f3f2;
+  --blush: #e9d8da;
+  --ink: #0c0c0e;
+  --muted: rgba(245, 243, 242, 0.62);
+  --line: rgba(200, 200, 204, 0.18);
+  --chrome-top: #f2f2f4;
+  --chrome-mid: #a8a8ae;
+  --chrome-deep: #5c5c62;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--midnight);
+  color: var(--pearl);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--blush) 55%, transparent);
+  color: var(--pearl);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    var(--chrome-top) 0%,
+    var(--silver) 42%,
+    var(--chrome-mid) 68%,
+    var(--chrome-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.surface-grain {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(233, 216, 218, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(200, 200, 204, 0.06), transparent 50%),
+    linear-gradient(180deg, #0a0a0c 0%, #080808 40%, #0c0c0f 100%);
+}
+
+.metal-edge {
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.01)
+  );
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  background: var(--pearl);
+  color: var(--midnight);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: var(--blush);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 200, 204, 0.45);
+  color: var(--pearl);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(8, 8, 8, 0.35);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--silver);
+  background: rgba(34, 34, 38, 0.7);
+  transform: translateY(-1px);
+}
+
+.section-pad {
+  padding: 5.5rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding: 7.5rem 2rem;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-rise {
+  animation: fade-rise 1s ease forwards;
+}
+
+.animate-soft-zoom {
+  animation: soft-zoom 8s ease-out forwards;
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.55) 0%, rgba(8, 8, 8, 0.35) 35%, rgba(8, 8, 8, 0.78) 100%),
+    radial-gradient(ellipse at center, transparent 20%, rgba(8, 8, 8, 0.55) 100%);
+}
+
+.input-field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: rgba(34, 34, 38, 0.55);
+  color: var(--pearl);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: rgba(200, 200, 204, 0.55);
+  background: rgba(34, 34, 38, 0.85);
+}
+
+.input-field::placeholder {
+  color: rgba(245, 243, 242, 0.35);
+}
+
+.label-quiet {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sticky-book {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 1024px) {
+  .sticky-book {
+    display: none;
+  }
+}
