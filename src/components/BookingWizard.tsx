@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   addOns,
   durations,
@@ -9,6 +9,11 @@ import {
   packages,
   type PackageId,
 } from "@/lib/content";
+
+function scrollBookingTop() {
+  if (typeof window === "undefined") return;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
@@ -44,6 +49,10 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
     () => packages.find((p) => p.id === packageId)!,
     [packageId],
   );
+
+  useEffect(() => {
+    scrollBookingTop();
+  }, [step, done]);
 
   function toggleAddOn(id: string) {
     setSelectedAddOns((prev) =>

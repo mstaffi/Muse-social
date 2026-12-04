@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Manrope } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
-import { Footer } from "@/components/Footer";
-import { Nav } from "@/components/Nav";
-import { StickyBook } from "@/components/StickyBook";
 import { brand } from "@/lib/content";
 import "./globals.css";
 
@@ -54,12 +51,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" data-scroll-behavior="smooth">
       <body className={`${display.variable} ${sans.variable} antialiased`}>
-        <Nav />
-        <main>{children}</main>
-        <Footer />
-        <StickyBook />
+        {children}
         <Analytics />
       </body>
     </html>

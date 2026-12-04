@@ -24,14 +24,13 @@ export function Hero() {
               alt="MUSE SOCIAL"
               fill
               priority
-              className="object-contain object-left drop-shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+              className="object-contain object-left mix-blend-screen"
               sizes="288px"
             />
           </div>
-          <h1 className="font-display text-[clamp(2.6rem,9vw,5.6rem)] leading-[0.95] tracking-[0.01em] text-[var(--pearl)]">
-            YOUR MOMENT.
-            <br />
-            <span className="text-chrome">YOUR SPOTLIGHT.</span>
+          <h1 className="font-display text-[clamp(2.35rem,7.2vw,5.2rem)] leading-[1.02] tracking-[0.01em] text-[var(--pearl)]">
+            <span className="block">YOUR MOMENT.</span>
+            <span className="text-chrome whitespace-nowrap">YOUR SPOTLIGHT.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] md:text-lg">
             Interactive photo booth experiences designed to make every celebration

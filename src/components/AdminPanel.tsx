@@ -1,7 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { packages } from "@/lib/content";
+import { addOns, durations, packages } from "@/lib/content";
+
+function labelAddOns(value: string[] | string): string {
+  const ids = Array.isArray(value)
+    ? value
+    : String(value || "")
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean);
+  if (!ids.length) return "None";
+  return ids
+    .map((id) => addOns.find((item) => item.id === id)?.label || id)
+    .join(", ");
+}
+
+function labelDuration(value: string): string {
+  return durations.find((item) => item.id === value)?.label || value;
+}
 
 type Booking = {
   id: string;
@@ -270,13 +287,8 @@ export function AdminPanel({ demoAuth }: { demoAuth: boolean }) {
                 <p>
                   {selected.venue}, {selected.location}
                 </p>
-                <p>Duration: {selected.duration}</p>
-                <p>
-                  Add-ons:{" "}
-                  {Array.isArray(selected.add_ons)
-                    ? selected.add_ons.join(", ") || "None"
-                    : String(selected.add_ons || "None")}
-                </p>
+                <p>Duration: {labelDuration(selected.duration)}</p>
+                <p>Add-ons: {labelAddOns(selected.add_ons)}</p>
                 {selected.notes ? <p>Notes: {selected.notes}</p> : null}
               </div>
 
