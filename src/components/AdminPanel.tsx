@@ -296,7 +296,7 @@ export function AdminPanel({ demoAuth }: { demoAuth: boolean }) {
                   Customer estimate:{" "}
                   {selected.estimated_total_cents != null
                     ? `${formatCadFromCents(selected.estimated_total_cents)} before HST`
-                    : "—"}
+                    : " - "}
                 </p>
                 <p>
                   Email notify:{" "}
@@ -446,7 +446,7 @@ export function AdminPanel({ demoAuth }: { demoAuth: boolean }) {
                 >
                   <span>
                     {item.blocked_date}
-                    {item.reason ? ` — ${item.reason}` : ""}
+                    {item.reason ? `. ${item.reason}` : ""}
                   </span>
                   <button
                     type="button"

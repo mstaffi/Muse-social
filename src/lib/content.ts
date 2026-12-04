@@ -4,7 +4,7 @@ export const brand = {
   location: "Toronto, Ontario",
   email: "hello@musesocial.ca",
   phone: "(416) 000-0000",
-  phoneNote: "Phone number placeholder — update when ready.",
+  phoneNote: "Phone number placeholder; update when ready.",
   instagram: "https://instagram.com/musesocial",
   tiktok: "https://www.tiktok.com/@muse.social",
   serviceArea:
@@ -200,7 +200,7 @@ export const occasions = [
     id: "private",
     title: "Private Celebrations",
     description:
-      "From showers to soirées — glamorous installations tailored to your night.",
+      "From showers to soirées: glamorous installations tailored to your night.",
     image: "/images/outdoor-mirror-night.jpg",
   },
 ] as const;
@@ -338,7 +338,7 @@ export const faqs = [
   },
   {
     q: "Do guests receive digital photos?",
-    a: "Yes. Guests can receive digital copies instantly for sharing — perfect for Instagram and TikTok.",
+    a: "Yes. Guests can receive digital copies instantly for sharing, perfect for Instagram and TikTok.",
   },
   {
     q: "Are printed photos available?",
@@ -350,7 +350,7 @@ export const faqs = [
   },
   {
     q: "How do deposits and confirmation work?",
-    a: "Submitting the form creates an enquiry only. Once we verify availability, we send a quote. A deposit is requested after approval — bookings are never auto-confirmed.",
+    a: "Submitting the form creates an enquiry only. Once we verify availability, we send a quote. A deposit is requested after approval. Bookings are never auto-confirmed.",
   },
   {
     q: "What is your cancellation policy?",

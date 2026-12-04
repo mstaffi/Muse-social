@@ -78,7 +78,7 @@ export function TrustInfo() {
                     Instagram
                   </a>
                   <span className="mt-1 block text-xs">
-                    Placeholder handle — update when ready.
+                    Placeholder handle; update when ready.
                   </span>
                 </p>
                 <Link href="/terms" className="inline-block text-[var(--pearl)]">

@@ -110,7 +110,7 @@ export async function PATCH(request: Request) {
       bookingId: String(rows[0].id),
       amountCents: Number(rows[0].deposit_amount_cents),
       customerEmail: String(rows[0].guest_email),
-      description: `MUSE SOCIAL deposit — ${rows[0].guest_name}`,
+      description: `MUSE SOCIAL deposit. ${rows[0].guest_name}`,
     });
   }
 

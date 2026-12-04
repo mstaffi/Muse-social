@@ -31,6 +31,6 @@ export async function POST(request: Request) {
 
   return Response.json({
     ok: true,
-    message: "Thanks — your message has been received.",
+    message: "Thanks. Your message has been received.",
   });
 }

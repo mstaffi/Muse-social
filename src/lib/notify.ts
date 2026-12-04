@@ -49,7 +49,7 @@ export async function notifyBookingEnquiry(
     `Duration: ${booking.duration}`,
     `Add-ons: ${booking.addOns.length ? booking.addOns.join(", ") : "None"}`,
     `Estimate: ${formatCadFromCents(booking.estimatedTotalCents)} CAD before HST`,
-    `Notes: ${booking.notes || "—"}`,
+    `Notes: ${booking.notes || "-"}`,
     ``,
     `Review in admin: https://muse-social.vercel.app/admin`,
   ];
@@ -63,7 +63,7 @@ export async function notifyBookingEnquiry(
     body: JSON.stringify({
       from: process.env.BOOKING_FROM_EMAIL?.trim() || "MUSE SOCIAL <onboarding@resend.dev>",
       to: [to],
-      subject: `New booking enquiry — ${booking.guestName} · ${booking.eventDate}`,
+      subject: `New booking enquiry. ${booking.guestName} · ${booking.eventDate}`,
       text: lines.join("\n"),
     }),
   });

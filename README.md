@@ -22,8 +22,8 @@ Replace images in `public/images/` using the same filenames.
 
 ## Secrets (published app)
 
-- `ADMIN_PASSWORD` — admin panel access
-- `STRIPE_SECRET_KEY` — optional deposit checkout
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics
+- `ADMIN_PASSWORD`. admin panel access
+- `STRIPE_SECRET_KEY`. optional deposit checkout
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`. Google Analytics
 
 Postgres is declared via `cursor-app.json` / `migrations/`.

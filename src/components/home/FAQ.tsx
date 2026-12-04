@@ -34,7 +34,7 @@ export function FAQ() {
                     <span className="text-sm font-medium text-[var(--pearl)] md:text-base">
                       {item.q}
                     </span>
-                    <span className="text-[var(--silver)]">{isOpen ? "–" : "+"}</span>
+                    <span className="text-[var(--silver)]">{isOpen ? "-" : "+"}</span>
                   </button>
                   {isOpen ? (
                     <p className="border-t border-[var(--line)] px-5 py-4 text-sm leading-relaxed text-[var(--muted)]">

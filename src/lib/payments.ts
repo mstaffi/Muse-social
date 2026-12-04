@@ -38,7 +38,7 @@ export async function createDepositCheckout(options: {
   }
 
   // Placeholder for Stripe Checkout Session creation.
-  // Wire with the Stripe SDK once the secret is bound — keep amount and booking id server-side.
+  // Wire with the Stripe SDK once the secret is bound. Keep amount and booking id server-side.
   void options;
   return {
     mode: "stripe_ready",

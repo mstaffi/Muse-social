@@ -22,7 +22,7 @@ export function Customization() {
           </h2>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)]">
             From the first welcome screen to the final keepsake, every detail can
-            reflect your celebration — names, colors, brand marks, and digital
+            reflect your celebration: names, colors, brand marks, and digital
             flourishes guests will remember.
           </p>
           <ul className="mt-8 space-y-4">

@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <h1 className="font-display text-4xl text-[var(--pearl)] md:text-5xl">
         Privacy Policy
       </h1>
-      <p className="mt-4 text-sm text-[var(--muted)]">Placeholder — replace with counsel-approved copy.</p>
+      <p className="mt-4 text-sm text-[var(--muted)]">Placeholder. Replace with counsel-approved copy.</p>
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-[var(--muted)]">
         <p>
           MUSE SOCIAL (“we”, “us”) collects information you submit through booking

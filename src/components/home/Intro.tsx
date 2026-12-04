@@ -26,7 +26,7 @@ export function Intro() {
           <p className="text-base leading-relaxed text-[var(--muted)] md:text-lg">
             MUSE SOCIAL brings interactive mirror photo booth experiences to
             weddings, parties, and special celebrations across Toronto. We design
-            moments guests want to step into — luminous, personal, and made to be
+            moments guests want to step into: luminous, personal, and made to be
             shared.
           </p>
         </Reveal>

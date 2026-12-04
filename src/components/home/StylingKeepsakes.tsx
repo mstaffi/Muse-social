@@ -16,7 +16,7 @@ export function StylingKeepsakes() {
             More than a mirror.
           </h2>
           <p className="mt-5 max-w-2xl text-[var(--muted)]">
-            MUSE SOCIAL designs the moment around the booth — styling, prints, and
+            MUSE SOCIAL designs the moment around the booth: styling, prints, and
             a personalized guestbook guests fill with photos and handwritten notes.
           </p>
         </Reveal>
@@ -56,7 +56,7 @@ export function StylingKeepsakes() {
               </h3>
               <p className="mt-4 text-[var(--muted)]">
                 Guests print a photo, write a message, and leave a page you can
-                keep forever — advice, favourite memories, or something special
+                keep forever: advice, favourite memories, or something special
                 from the night.
               </p>
               <Link href="/booking" className="btn-primary mt-7">

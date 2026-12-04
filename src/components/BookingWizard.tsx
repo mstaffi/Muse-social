@@ -170,7 +170,7 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
           "Your enquiry was received. We will confirm availability shortly.",
       });
     } catch {
-      setError("Network error — please try again.");
+      setError("Network error. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -462,10 +462,10 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
         {step === 5 ? (
           <div className="space-y-4 text-sm text-[var(--pearl)]">
             <Row label="Package" value={selectedPackage.name} />
-            <Row label="Date" value={eventDate || "—"} />
+            <Row label="Date" value={eventDate || "-"} />
             <Row label="Event" value={eventType} />
-            <Row label="Venue" value={venue || "—"} />
-            <Row label="Address" value={location || "—"} />
+            <Row label="Venue" value={venue || "-"} />
+            <Row label="Address" value={location || "-"} />
             <Row
               label="Duration"
               value={durations.find((d) => d.id === duration)?.label || duration}
@@ -490,7 +490,7 @@ export function BookingWizard({ initialPackage }: { initialPackage?: string }) {
             />
             {notes ? <Row label="Notes" value={notes} /> : null}
             <p className="rounded-xl border border-[var(--line)] bg-[rgba(233,216,218,0.06)] px-4 py-3 text-[var(--muted)]">
-              {estimate.note} Submitting creates an enquiry only — not a confirmed
+              {estimate.note} Submitting creates an enquiry only, not a confirmed
               reservation.
             </p>
           </div>
